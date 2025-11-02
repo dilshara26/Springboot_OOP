@@ -1,0 +1,96 @@
+// Abstract class showing partial abstraction
+abstract class Payment {
+    public String paymentId;
+    public double amount;
+
+    public Payment(String paymentId, double amount) {
+        this.paymentId = paymentId;
+        this.amount = amount;
+    }
+
+    // common method
+    public void showPaymentInfo() {
+        System.out.println("Payment ID: " + paymentId + ", Amount: " + amount);
+    }
+
+    // abstract method – subclasses must implement
+    public abstract void processPayment();
+}
+
+// Interface for additional capability
+interface Refundable {
+    void refund(double amount);
+}
+
+// Subclass 1 – Card Payment
+class CardPayment extends Payment implements Refundable {
+
+    public String cardNumber;
+
+    public CardPayment(String paymentId, double amount, String cardNumber) {
+        super(paymentId, amount);
+        this.cardNumber = cardNumber;
+    }
+
+    public void processPayment() {
+        System.out.println("Processing card payment of Rs." + amount + " using card: " + cardNumber);
+    }
+
+    public void refund(double amount) {
+        System.out.println("Refunding Rs." + amount + " back to the card: " + cardNumber);
+    }
+}
+
+// Subclass 2 – Bank Transfer Payment
+class BankTransferPayment extends Payment implements Refundable {
+
+    public String bankAccount;
+
+    public BankTransferPayment(String paymentId, double amount, String bankAccount) {
+        super(paymentId, amount);
+        this.bankAccount = bankAccount;
+    }
+
+    public void processPayment() {
+        System.out.println("Transferring Rs." + amount + " through bank account: " + bankAccount);
+    }
+
+    public void refund(double amount) {
+        System.out.println("Reversing Rs." + amount + " to bank account: " + bankAccount);
+    }
+}
+
+// Subclass 3 – Cash on Delivery
+class CashOnDeliveryPayment extends Payment {
+
+    public CashOnDeliveryPayment(String paymentId, double amount) {
+        super(paymentId, amount);
+    }
+
+    public void processPayment() {
+        System.out.println("Cash on delivery: Customer will pay Rs." + amount + " upon delivery.");
+    }
+}
+
+// Main class to demonstrate polymorphism + abstraction
+public class PaymentDemo {
+    public static void main(String[] args) {
+        Payment p1 = new CardPayment("P001", 5000, "1234-5678-9012");
+        Payment p2 = new BankTransferPayment("P002", 7500, "AC12345");
+        Payment p3 = new CashOnDeliveryPayment("P003", 3000);
+
+        // Polymorphism in action
+        p1.processPayment();
+        p2.processPayment();
+        p3.processPayment();
+
+        System.out.println("-------------------");
+
+        // Interface reference
+        Refundable r1 = (Refundable) p1;
+        Refundable r2 = (Refundable) p2;
+
+        r1.refund(1000);
+        r2.refund(500);
+    }
+}
